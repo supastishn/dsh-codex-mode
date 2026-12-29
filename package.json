@@ -1,0 +1,49 @@
+{
+  "name": "dsh-codex-mode",
+  "version": "0.4.0",
+  "description": "Codex Responses provider and coding-agent preset for DeepSeek Harness",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "*.js",
+    "*.lark",
+    "codex-preset.yml",
+    "LICENSE*",
+    "NOTICE",
+    "README.md",
+    "test/*.js",
+    "test/*.sh",
+    "test/*.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./codex-preset.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:web": "bash test/web-smoke.sh",
+    "test:wire": "npm run test:interactive --",
+    "test:interactive": "DSH_TEST_CLI=interactive node test/wire.js",
+    "test:worker": "DSH_TEST_CHILD=1 npm run test:interactive --",
+    "test:inventory": "DSH_TEST_PROGRAM=inventory npm run test:interactive --"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./pty": "./pty.js",
+    "./package.json": "./package.json",
+    "./codex-preset.yml": "./codex-preset.yml",
+    "./mailbox": "./mailbox.js",
+    "./program": "./program.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-tool-registry-ptc": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-subagent": "^0.3.0-rc.4"
+  }
+}
